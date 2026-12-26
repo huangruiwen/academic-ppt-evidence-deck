@@ -1,0 +1,31 @@
+{
+  "draft": true,
+  "review_required": true,
+  "warning": "SYNTHETIC INTERFACE EXAMPLE ONLY — fictional paper, NOT a formal case output. In real runs replace every field with verified content from the actual input files.",
+  "case_id": "SYN-SLIDES",
+  "title": "示例：合成材料汇报骨架",
+  "goal": "演示 deck-model.json 的字段接口",
+  "audience": "示例听众",
+  "duration_minutes": 2,
+  "mode": "create",
+  "base_slide_policy": "drop_samples",
+  "narrative_arc": ["问题", "方法", "证据", "结论"],
+  "slides": [
+    {
+      "slide_no": 1,
+      "role": "title",
+      "layout_index": 0,
+      "title": "合成示例标题（非真实论文）",
+      "claim": "本页仅演示标题与证据字段的接口格式。",
+      "evidence_strength": "weak",
+      "claim_evidence": [
+        {"locator": "p.1", "source": "synthetic-example.txt", "quote": "This is a synthetic interface fixture.", "kind": "section"}
+      ],
+      "bullets": ["示例要点一", "示例要点二"],
+      "notes": "示例备注：说明过渡与限制，不复述页面文字。",
+      "time_sec": 60,
+      "uncertainty": ["synthetic fixture, not a formal case"]
+    }
+  ],
+  "uncertainty": ["synthetic fixture, not a formal case"]
+}
