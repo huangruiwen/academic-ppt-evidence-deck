@@ -22,6 +22,7 @@
 3. 示意图（schematic / conceptual / illustration）必须标 `kind: schematic`，`evidence_strength` 不得为 `strong`；展示时在 caption 注明「示意图，非实验数据」。
 4. 他人结果 / 基线必须写明来源（如 `Table 1, baseline row`），不得表述为本文方法结果。
 5. 缺图、位图无法取数、图注缺失时宁可只保留原文定位，不伪造图表或补造数据，并在 `uncertainty` 标 `material_missing` / `cannot_judge`。
+6. 从 PDF 插图时先用 `extract_figures.py` 得到 `/app/work/figure_candidates.json`，核对 `fig_id` 与逐字 `caption` 是否与页面主张一致，再把 `path` 填入 `assets[].path`；不按文件名顺序猜测图片对应哪张图。
 
 ## 3. 逐页金标准与复核产物
 

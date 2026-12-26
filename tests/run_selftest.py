@@ -35,6 +35,7 @@ def main() -> int:
     py = sys.executable
     run([py, str(TESTS / "make_fixture.py"), str(root)], env)
     run([py, str(SCRIPTS / "discover.py"), "--out", str(root / "work/brief.json")], env)
+    run([py, str(SCRIPTS / "extract_figures.py"), "--out", str(root / "work/figure_candidates.json")], env)
     run([py, str(SCRIPTS / "inspect_template.py"), str(root / "input/target-template.pptx"),
          "-o", str(root / "work/template_report.json")], env)
     run([py, str(SCRIPTS / "draft_model.py"), "--out", str(root / "work/deck-model.draft.json")], env)

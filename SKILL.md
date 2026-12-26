@@ -44,9 +44,11 @@ python3 "$SKILL/scripts/discover.py" --case /input/case.json --task /input/task.
 若 `task.md` 不在 `/input/task.md`，先 `find /input /app/work -maxdepth 3 -name task.md` 定位后传入。**不要假设 `/input/paper.pdf` 存在。**
 先读 `references/workflow.md` 和 `references/output-contract.md` 确认契约字段。
 
-### Step 1 — 解析材料与勘查模板
+### Step 1 — 解析材料、提取真实图表与勘查模板
 
 ```bash
+python3 "$SKILL/scripts/extract_figures.py" --brief /app/work/brief.json \
+  --out /app/work/figure_candidates.json
 python3 "$SKILL/scripts/inspect_template.py" \
   "$(python3 -c 'import json;d=json.load(open("/app/work/brief.json"));p=d["paths"];print(p.get("starting_deck") or p.get("template") or "")')" \
   -o /app/work/template_report.json
@@ -54,6 +56,7 @@ python3 "$SKILL/scripts/draft_model.py" --brief /app/work/brief.json \
   --template-report /app/work/template_report.json --out /app/work/deck-model.draft.json
 ```
 
+`extract_figures.py` 从输入 PDF 提取**真实嵌入图片**并按同页 `Fig. N` 图注建立候选映射（仅提取、不生成，需人工核对图注后再使用）；若 PDF 为位图或提取失败，如实记 `notes`，不补造图。
 `draft_model.py` 只生成**骨架**：正确页数、模板版式索引、来自原文逐字片段的候选证据；它**不是答案**，每个 `title`/`claim`/`bullets`/`assets`/`notes` 都必须由 Agent 依据真实材料填写核实。
 
 ### Step 2 — 写准 `deck-model.json`（Agent 核心工作）
